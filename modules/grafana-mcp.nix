@@ -8,7 +8,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/grafana/mcp-grafana/releases/download/v${version}/mcp-grafana_Linux_x86_64.tar.gz";
-      hash = "sha256-K+ppjflb5DxeIhDbP00IXnGhpERvNILL5n4LxcxrGvY=";
+      hash = "sha256-CMO6zD4q04vC8UQAyqwGtd/lLYVfNCASC/NYY+DK3aI=";
     };
 
     sourceRoot = ".";
