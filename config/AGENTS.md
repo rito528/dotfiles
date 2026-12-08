@@ -72,13 +72,11 @@ Codex のコマンド実行境界は [`modules/codex.nix`](../modules/codex.nix)
   - 例: `git reset --hard`
 - **特権昇格**: `sudo` による管理者権限の取得。
 - **機密情報へのアクセス**: 秘密鍵・APIトークン・環境変数ファイルの読み書き。
-  - 例: `.env.*` ファイルの Read/Edit, `~/.ssh/**` の Read/Edit
+  - 例: `.env` と `.env.*` ファイルの Read/Edit, `~/.ssh/**` の Read/Edit
 - **シークレット管理ツール**: Doppler など機密情報を扱うツールの実行。
   - 例: `doppler`
 - **ネットワーク接続ツール**: 任意のホストへの接続が可能なコマンド。
   - 例: `nc` (netcat)
-- **汎用スクリプト実行**: 任意コードの実行につながる恐れがあるインタープリタ。
-  - 例: `python`, `python3`
 
 Nix で宣言した固定の MCP 起動設定が子プロセスとして Doppler を起動する経路は、
 AI Agent がツール経由で任意の Doppler コマンドを実行する経路とは別に扱います。
