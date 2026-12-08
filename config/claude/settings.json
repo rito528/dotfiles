@@ -119,8 +119,6 @@
       "WebSearch"
     ],
     "deny": [
-      "Bash(python *)",
-      "Bash(python3 *)",
       "Bash(sudo *)",
       "Bash(nc *)",
       "Bash(doppler *)",
@@ -134,6 +132,7 @@
       "Bash(cat .env*)",
       "Bash(cat **/.env*)",
       "Bash(cat ~/.ssh/**)",
+      "Read(.env)",
       "Read(.env.*)",
       "Read(~/.ssh/**)",
       "Edit(.env*)",
