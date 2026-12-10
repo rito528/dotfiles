@@ -1,14 +1,14 @@
 { pkgs, ... }:
 let
   # renovate: datasource=github-releases depName=grafana/mcp-grafana
-  version = "2.6.0";
+  version = "2.7.0";
   package = pkgs.stdenvNoCC.mkDerivation {
     pname = "mcp-grafana";
     inherit version;
 
     src = pkgs.fetchurl {
       url = "https://github.com/grafana/mcp-grafana/releases/download/v${version}/mcp-grafana_Linux_x86_64.tar.gz";
-      hash = "sha256-CMO6zD4q04vC8UQAyqwGtd/lLYVfNCASC/NYY+DK3aI=";
+      hash = "sha256-fv/haQXPrnhZC+o4cQn+Js/AodA+ea0t0mD4sfCrkCU=";
     };
 
     sourceRoot = ".";
