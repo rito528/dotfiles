@@ -8,7 +8,7 @@
 }:
 let
   # renovate: datasource=npm depName=pi-codex-compaction
-  version = "0.2.6";
+  version = "0.2.7";
   codexCompactionArchive = pkgs.fetchurl {
     url = "https://registry.npmjs.org/pi-codex-compaction/-/pi-codex-compaction-${version}.tgz";
     hash = "sha256-6/HmjCHqpt33HIxzjVmDZTStJVezuiqPWqKt1DFrpy4=";
