@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   # renovate: datasource=github-releases depName=argoproj-labs/mcp-for-argocd
-  version = "0.9.0";
+  version = "0.9.1";
   src = pkgs.fetchFromGitHub {
     owner = "argoproj-labs";
     repo = "mcp-for-argocd";
