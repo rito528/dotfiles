@@ -12,7 +12,7 @@ let
     pname = "argocd-mcp";
     inherit version src;
     fetcherVersion = 4;
-    hash = "sha256-Y/4rr3joxtG9VBNflv1YOGAKmxjx+AP69sVvFOiuQFU=";
+    hash = "sha256-EFDw8RJ4IlLPHd9yMs+32pHJbW4ck6npwiz0tms1uTk=";
   };
   package = pkgs.stdenv.mkDerivation {
     pname = "argocd-mcp";
