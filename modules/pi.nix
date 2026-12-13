@@ -8,10 +8,10 @@
 }:
 let
   # renovate: datasource=npm depName=pi-codex-compaction
-  version = "0.2.6";
+  version = "0.3.0";
   codexCompactionArchive = pkgs.fetchurl {
     url = "https://registry.npmjs.org/pi-codex-compaction/-/pi-codex-compaction-${version}.tgz";
-    hash = "sha256-6/HmjCHqpt33HIxzjVmDZTStJVezuiqPWqKt1DFrpy4=";
+    hash = "sha256-Y/NWJ3G3xneV1rqquTY93GkDqoMFqCCMpiaXWnTz1OE=";
   };
   codexCompaction = pkgs.runCommand "pi-codex-compaction-${version}" { } ''
     mkdir -p "$out"
