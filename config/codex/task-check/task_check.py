@@ -186,24 +186,9 @@ def read_transcript(path):
             return [], [], ["transcript_too_large"], True
 
 
-def read_pi_transcript(event):
-    items = event.get("transcript_items")
-    if not isinstance(items, list):
-        return [], [], ["transcript_unavailable"], True
-    requests, actions, limitations, incomplete = collect_transcript(items)
-    user_items = sum(
-        item.get("type") == "response_item"
-        and item.get("payload", {}).get("role") == "user"
-        for item in items
-    )
-    if user_items != len(requests):
-        return requests, actions, limitations + ["user_input_omitted"], True
-    return requests, actions, limitations + ["tool_details_omitted"], incomplete
-
-
-def build_evidence(kind, event, state, read_items=None):
-    requests, actions, limitations, incomplete = (
-        read_items(event) if read_items else read_transcript(event.get("transcript_path"))
+def build_evidence(kind, event, state):
+    requests, actions, limitations, incomplete = read_transcript(
+        event.get("transcript_path")
     )
     # Match occurrences in order. Identical instructions may recur after a reversal.
     cursor = 0
@@ -429,7 +414,7 @@ def audit(state, kind, outcome, elapsed):
     )[-100:]
 
 
-def process_event(kind, event, root, mode, codex, judge=run_judge, read_items=None):
+def process_event(kind, event, root, mode, codex, judge=run_judge):
     expected = {"record": "UserPromptSubmit", "question": "PreToolUse", "stop": "Stop"}
     if event.get("hook_event_name") != expected[kind]:
         return {}
@@ -453,7 +438,7 @@ def process_event(kind, event, root, mode, codex, judge=run_judge, read_items=No
             return {}
         reply = {}
         try:
-            evidence = build_evidence(kind, event, state, read_items)
+            evidence = build_evidence(kind, event, state)
             if evidence["requests_incomplete"]:
                 outcome = "incomplete_history"
             else:
@@ -485,17 +470,15 @@ def main():
         "--mode", choices=["enforce", "observe", "off"], default="enforce"
     )
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--pi-observe", action="store_true")
     parser.add_argument(
         "--state-dir",
         type=Path,
+        default=Path(
+            os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state"))
+        )
+        / "codex-task-check",
     )
     args = parser.parse_args()
-    default_root = Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state")))
-    state_dir = args.state_dir or default_root / (
-        "pi-task-check" if args.pi_observe else "codex-task-check"
-    )
-    mode = "observe" if args.pi_observe and args.mode != "off" else args.mode
     reply = {}
     try:
         if args.mode != "off" and not os.environ.get("CODEX_TASK_CHECK_JUDGE"):
@@ -504,8 +487,7 @@ def main():
                 raise ValueError("hook input too large")
             event = json.loads(raw)
             reply = process_event(
-                args.kind, event, state_dir, mode, args.codex,
-                read_items=read_pi_transcript if args.pi_observe else None,
+                args.kind, event, args.state_dir, args.mode, args.codex
             )
     except Exception:
         # Never expose transcript/model errors to stdout or turn a check failure into a block.
