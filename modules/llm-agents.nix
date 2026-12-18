@@ -8,9 +8,7 @@ let
   byProfile = {
     personal = [
       pkgs.llm-agents.ccusage
-      pkgs.llm-agents.copilot-cli
       pkgs.llm-agents.codex
-      pkgs.llm-agents.opencode
     ];
     work = [ ];
   };

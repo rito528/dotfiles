@@ -53,7 +53,6 @@
         builtins.elem (nixpkgs.lib.getName pkg) [
           "claude-code"
           "copilot.vim"
-          "copilot-cli"
           "barbar.nvim"
         ];
       mkPkgs =
