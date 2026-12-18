@@ -1,0 +1,4 @@
+interface:
+  display_name: "作業を探す範囲の設定"
+  short_description: "活動ごとの役割や情報源を確認し、合意した探索条件だけを保存する"
+  default_prompt: "$setup-task-discovery で、作業を探す範囲と情報源の設定案を作ってください。"
