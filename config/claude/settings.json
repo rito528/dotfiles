@@ -1,5 +1,6 @@
 {
   "outputStyle": "Concise",
+  "voiceEnabled": true,
   "worktreeConfig": {
     "enabled": true
   },
