@@ -1,0 +1,4 @@
+interface:
+  display_name: "作業候補を探す"
+  short_description: "指定範囲の課題を調べ、自分との関係と判断材料を整理する"
+  default_prompt: "$task-discovery で、このリポジトリで取り組める作業と背景を調べてください。"
