@@ -66,10 +66,12 @@
         "alt+arrow_down=goto_split:down"
 
         # ペインのリサイズ
-        "alt+shift+arrow_left=resize_split:left,10"
-        "alt+shift+arrow_right=resize_split:right,10"
-        "alt+shift+arrow_up=resize_split:up,10"
-        "alt+shift+arrow_down=resize_split:down,10"
+        # 量はピクセル単位(割合指定はできない)。既定の 10 では遅いため、
+        # Windows Terminal に近い速さになるよう 50 にしている。
+        "alt+shift+arrow_left=resize_split:left,50"
+        "alt+shift+arrow_right=resize_split:right,50"
+        "alt+shift+arrow_up=resize_split:up,50"
+        "alt+shift+arrow_down=resize_split:down,50"
 
         # クリップボード
         "ctrl+shift+c=copy_to_clipboard"
